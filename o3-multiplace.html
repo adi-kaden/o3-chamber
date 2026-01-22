@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="O3 Multiplace - Premium 2-seat hyperbaric chamber with entertainment system, delivering 10x more oxygen at 2.0 ATA pressure.">
+  <title>O3 Multiplace | Dual-Seat Luxury Chamber | O3 Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <style>
+    /* Modal Popup Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: linear-gradient(135deg, rgba(20, 30, 50, 0.95), rgba(10, 15, 28, 0.98));
+      border: 1px solid rgba(102, 247, 250, 0.2);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(102, 247, 250, 0.1);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--gray-500);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+    .modal-close:hover {
+      color: var(--white);
+    }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .modal-header h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .modal-header p {
+      color: var(--gray-500);
+      font-size: 0.95rem;
+    }
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .modal-form input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      color: var(--white);
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .modal-form input::placeholder {
+      color: var(--gray-500);
+    }
+    .modal-form input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(102, 247, 250, 0.1);
+    }
+    .modal-form input.error {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+    }
+    .error-message {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: -0.5rem;
+      display: none;
+    }
+    .error-message.show {
+      display: block;
+    }
+    .modal-form .btn {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .modal-success.show {
+      display: block;
+    }
+    .modal-success svg {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .modal-success h3 {
+      margin-bottom: 0.5rem;
+    }
+    .modal-success p {
+      color: var(--gray-500);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-mesh"></div>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <img src="logo.svg" alt="O3 Clinic">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="o3-multiplace.html" class="active">O3 Multiplace</a>
+        <a href="petra.html">PETRA</a>
+        <a href="mediterranean.html">Mediterranean</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Device Hero -->
+  <section class="device-hero">
+    <div class="container">
+      <div class="device-hero-content">
+        <div class="device-hero-text">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Premium 2-Seat Chamber
+          </div>
+          <h1>O3 Multiplace</h1>
+          <p class="subtitle">Heal, Rejuvenate, Empower. Experience luxury wellness therapy with a partner in our dual-seat chamber featuring built-in entertainment and climate control.</p>
+          <div class="hero-cta" style="margin-top: 2rem;">
+            <a href="#" class="btn btn-primary open-waitlist-modal">Join Waitlist</a>
+            <a href="#specs" class="btn btn-secondary">View Specs</a>
+          </div>
+        </div>
+        <div class="device-hero-image multiplace-visual">
+          <div class="multiplace-scene">
+            <!-- Luxury Pod Container -->
+            <div class="luxury-pod">
+              <div class="pod-shell"></div>
+              <div class="pod-window"></div>
+
+              <!-- Two People Silhouettes -->
+              <div class="person person-left">
+                <div class="person-head"></div>
+                <div class="person-body"></div>
+                <div class="oxygen-aura"></div>
+              </div>
+              <div class="person person-right">
+                <div class="person-head"></div>
+                <div class="person-body"></div>
+                <div class="oxygen-aura"></div>
+              </div>
+
+              <!-- Entertainment Screen Glow -->
+              <div class="entertainment-screen">
+                <div class="screen-content"></div>
+                <div class="screen-glow"></div>
+              </div>
+
+              <!-- RGB Ambient Lights -->
+              <div class="ambient-light light-pink"></div>
+              <div class="ambient-light light-cyan"></div>
+              <div class="ambient-light light-purple"></div>
+            </div>
+
+            <!-- Floating Oxygen Particles -->
+            <div class="oxygen-stream">
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+              <span class="o2-particle"></span>
+            </div>
+
+            <!-- Pressure Rings -->
+            <div class="pressure-ring ring-1"></div>
+            <div class="pressure-ring ring-2"></div>
+            <div class="pressure-ring ring-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Stats -->
+  <section class="section" id="specs">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card animate-on-scroll">
+          <div class="stat-number">2.0</div>
+          <div class="stat-label">ATA Pressure</div>
+        </div>
+        <div class="stat-card animate-on-scroll">
+          <div class="stat-number">2</div>
+          <div class="stat-label">VIP Seats</div>
+        </div>
+        <div class="stat-card animate-on-scroll">
+          <div class="stat-number">10x</div>
+          <div class="stat-label">Oxygen Increase</div>
+        </div>
+        <div class="stat-card animate-on-scroll">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Year Warranty</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamber Gallery Slider -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>The <span class="text-gradient">Chamber</span></h2>
+        <p>Crafted for comfort, designed for results</p>
+      </div>
+      <div class="chamber-slider animate-on-scroll" style="max-width: 700px; margin: 0 auto; padding: 0 1rem;">
+        <div class="slider-wrapper" style="position: relative; width: 100%; height: 420px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(102, 247, 250, 0.2); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(102, 247, 250, 0.1);">
+          <div class="slider-track" style="position: relative; width: 100%; height: 100%;">
+            <div class="slide active" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 1; transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out; transform: scale(1); z-index: 1;">
+              <img src="o3-chamber.jpeg" alt="O3 Multiplace Chamber - Main View" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+            <div class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out; transform: scale(1.05);">
+              <img src="o3-chamber-2.jpg" alt="O3 Multiplace Chamber - Interior" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+            <div class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out; transform: scale(1.05);">
+              <img src="o3-chamber-3.jpg" alt="O3 Multiplace Chamber - Detail" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+          </div>
+          <!-- Gradient overlays -->
+          <div class="slider-gradient-left" style="position: absolute; top: 0; left: 0; width: 80px; height: 100%; z-index: 2; pointer-events: none; background: linear-gradient(to right, rgba(10,15,28,0.9) 0%, rgba(10,15,28,0) 100%);"></div>
+          <div class="slider-gradient-right" style="position: absolute; top: 0; right: 0; width: 80px; height: 100%; z-index: 2; pointer-events: none; background: linear-gradient(to left, rgba(10,15,28,0.9) 0%, rgba(10,15,28,0) 100%);"></div>
+          <div class="slider-gradient-top" style="position: absolute; top: 0; left: 0; width: 100%; height: 60px; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(10,15,28,0.8) 0%, rgba(10,15,28,0) 100%);"></div>
+          <div class="slider-gradient-bottom" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(10,15,28,0.8) 0%, rgba(10,15,28,0) 100%);"></div>
+        </div>
+        <div class="slider-dots" style="display: flex; justify-content: center; gap: 12px; margin-top: 1.5rem;">
+          <span class="dot active" data-slide="0" style="width: 10px; height: 10px; border-radius: 50%; background: #66f7fa; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 12px rgba(102,247,250,0.6); transform: scale(1.2);"></span>
+          <span class="dot" data-slide="1" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1);"></span>
+          <span class="dot" data-slide="2" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1);"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Heals You -->
+  <section class="science-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>How It <span class="text-gradient">Heals You</span></h2>
+        <p>Understanding the therapeutic mechanisms at 2.0 ATA</p>
+      </div>
+
+      <div class="science-visual">
+        <div class="science-step animate-on-scroll">
+          <div class="visual-container">
+            <!-- Shared Healing Visual -->
+            <div class="shared-healing-visual">
+              <div class="healing-duo">
+                <div class="heal-person heal-left">
+                  <div class="heal-glow"></div>
+                </div>
+                <div class="heal-person heal-right">
+                  <div class="heal-glow"></div>
+                </div>
+                <div class="connection-beam"></div>
+              </div>
+              <div class="ambient-therapy">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="science-content">
+            <div class="step-number">1</div>
+            <h3>Pressurized Environment</h3>
+            <p>At 2.0 ATA (equivalent to 33ft underwater), Henry's Law forces significantly more oxygen to dissolve directly into your blood plasma - independent of hemoglobin. This creates oxygen-rich plasma that penetrates everywhere blood flows.</p>
+            <span class="stat-highlight">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M2 12h20"/>
+              </svg>
+              2.0 ATA optimal pressure
+            </span>
+          </div>
+        </div>
+
+        <div class="science-step reverse animate-on-scroll">
+          <div class="visual-container">
+            <!-- Luxury Wellness Visual -->
+            <div class="luxury-wellness-visual">
+              <div class="wellness-chamber">
+                <div class="comfort-waves">
+                  <div class="comfort-wave"></div>
+                  <div class="comfort-wave"></div>
+                  <div class="comfort-wave"></div>
+                </div>
+                <div class="wellness-particles">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="science-content">
+            <div class="step-number">2</div>
+            <h3>Hyperoxia State</h3>
+            <p>Your blood plasma becomes supersaturated with oxygen - up to 6 vol% dissolved O₂. This is enough to sustain your body's oxygen needs (5-6 vol%) entirely through plasma, without relying on red blood cells.</p>
+            <span class="stat-highlight">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v8M8 12h8"/>
+              </svg>
+              6 vol% oxygen in plasma
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>Premium <span class="text-gradient">Features</span></h2>
+        <p>Designed for ultimate comfort during your healing journey</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card animate-on-scroll">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="14" rx="2"/>
+              <path d="M2 18h20M8 22h8"/>
+            </svg>
+          </div>
+          <h3>Smart Entertainment</h3>
+          <p>Built-in Smart TV and premium audio system lets you relax with your favorite content during treatment sessions.</p>
+        </div>
+        <div class="benefit-card animate-on-scroll">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <h3>Climate Control</h3>
+          <p>Advanced air cooling maintains optimal temperature throughout your session, ensuring maximum comfort.</p>
+        </div>
+        <div class="benefit-card animate-on-scroll">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 2a10 10 0 0 1 0 20" stroke-dasharray="3 3"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <h3>RGB Ambient Lighting</h3>
+          <p>Customizable mood lighting creates a calming atmosphere with therapeutic chromotherapy benefits.</p>
+        </div>
+        <div class="benefit-card animate-on-scroll">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v6l3 3"/>
+              <circle cx="12" cy="14" r="8"/>
+              <path d="M8 14l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>UVC Sterilization</h3>
+          <p>Advanced ultraviolet sterilization ensures a completely hygienic environment after every session.</p>
+        </div>
+        <div class="benefit-card animate-on-scroll">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 11a7 7 0 0 1 14 0v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"/>
+              <path d="M9 11V8a3 3 0 0 1 6 0v3"/>
+            </svg>
+          </div>
+          <h3>VIP Comfort Seating</h3>
+          <p>Ergonomic premium seats with luxury cushioning designed for extended treatment sessions.</p>
+        </div>
+        <div class="benefit-card animate-on-scroll">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="9" cy="7" r="4"/>
+              <circle cx="17" cy="7" r="4"/>
+              <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+              <path d="M17 11a4 4 0 0 1 4 4v6"/>
+            </svg>
+          </div>
+          <h3>Shared Experience</h3>
+          <p>Perfect for couples, friends, or family to experience wellness therapy together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Therapeutic Benefits -->
+  <section class="highlight-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>Therapeutic <span class="text-gradient">Benefits</span></h2>
+      </div>
+      <div class="highlight-grid">
+        <div class="highlight-item animate-on-scroll">
+          <div class="highlight-number">1</div>
+          <div class="highlight-content">
+            <h4>Enhanced Oxygen Absorption</h4>
+            <p>2.0 ATA pressure increases dissolved oxygen by 1000%, delivering healing power to every cell.</p>
+          </div>
+        </div>
+        <div class="highlight-item animate-on-scroll">
+          <div class="highlight-number">2</div>
+          <div class="highlight-content">
+            <h4>Stem Cell Mobilization</h4>
+            <p>Hyperbaric therapy releases stem cells from bone marrow, accelerating tissue regeneration.</p>
+          </div>
+        </div>
+        <div class="highlight-item animate-on-scroll">
+          <div class="highlight-number">3</div>
+          <div class="highlight-content">
+            <h4>Reduced Inflammation</h4>
+            <p>Decreases inflammatory cytokines (TNF-α, IL-6) while boosting anti-inflammatory response.</p>
+          </div>
+        </div>
+        <div class="highlight-item animate-on-scroll">
+          <div class="highlight-number">4</div>
+          <div class="highlight-content">
+            <h4>Accelerated Recovery</h4>
+            <p>Speeds healing from surgery, injury, or intense physical activity by promoting collagen synthesis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>See It <span class="text-gradient">In Action</span></h2>
+        <p>Experience the O3 Multiplace chamber</p>
+      </div>
+      <div class="animate-on-scroll" style="display: flex; justify-content: center; align-items: center; width: 100%; max-width: 480px; margin: 0 auto;">
+        <video controls playsinline poster="o3-chamber.jpeg" style="width: 100%; height: 270px; object-fit: cover; border-radius: 20px; background: #111827; box-shadow: 0 8px 32px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);">
+          <source src="video_o3.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-card animate-on-scroll">
+        <h2>Heal Together</h2>
+        <p>Share the transformative power of oxygen therapy with someone you care about</p>
+        <a href="#" class="btn open-waitlist-modal">Join the Waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a href="index.html">
+          <img src="logo.svg" alt="O3 Clinic" class="footer-logo">
+        </a>
+        <div class="footer-links">
+          <a href="o3-multiplace.html">O3 Multiplace</a>
+          <a href="petra.html">PETRA</a>
+          <a href="mediterranean.html">Mediterranean</a>
+        </div>
+        <div class="footer-contact">
+          <a href="mailto:info@o3clinic.com">info@o3clinic.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 O3 Clinic. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="scripts.js"></script>
+  <script>
+    // Chamber Image Slider - Auto-slide every 1.5 seconds
+    (function() {
+      var slider = document.querySelector('.chamber-slider');
+      if (!slider) return;
+
+      var slides = slider.querySelectorAll('.slide');
+      var dots = slider.querySelectorAll('.dot');
+      var current = 0;
+
+      function goTo(index) {
+        if (index >= slides.length) index = 0;
+        for (var i = 0; i < slides.length; i++) {
+          slides[i].style.opacity = i === index ? '1' : '0';
+          slides[i].style.zIndex = i === index ? '1' : '0';
+        }
+        for (var j = 0; j < dots.length; j++) {
+          dots[j].style.background = j === index ? '#66f7fa' : 'rgba(255,255,255,0.2)';
+          dots[j].style.boxShadow = j === index ? '0 0 12px rgba(102,247,250,0.6)' : 'none';
+          dots[j].style.transform = j === index ? 'scale(1.2)' : 'scale(1)';
+        }
+        current = index;
+      }
+
+      // Dot clicks
+      for (var k = 0; k < dots.length; k++) {
+        (function(idx) {
+          dots[idx].addEventListener('click', function() { goTo(idx); });
+        })(k);
+      }
+
+      // Auto-slide every 1.5 seconds
+      setInterval(function() {
+        current = (current + 1) % slides.length;
+        goTo(current);
+      }, 1500);
+    })();
+  </script>
+
+  <!-- Waitlist Modal Popup -->
+  <div class="modal-overlay" id="waitlistModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-header">
+        <h2>Join the <span class="text-gradient">Waitlist</span></h2>
+        <p>Be among the first to experience medical-grade hyperbaric oxygen therapy</p>
+      </div>
+      <form class="modal-form" id="modalForm">
+        <div class="form-group">
+          <input type="text" id="modalName" name="name" placeholder="Your name" required>
+          <p class="error-message" id="nameError">Please enter your name</p>
+        </div>
+        <div class="form-group">
+          <input type="email" id="modalEmail" name="email" placeholder="Your email" required>
+          <p class="error-message" id="emailError">Please enter a valid email address</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Join Waitlist</button>
+      </form>
+      <div class="modal-success" id="modalSuccess">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <h3>You're on the list!</h3>
+        <p>We'll be in touch soon with exclusive updates.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Waitlist Modal Functionality
+    (function() {
+      const modal = document.getElementById('waitlistModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalForm = document.getElementById('modalForm');
+      const modalSuccess = document.getElementById('modalSuccess');
+      const modalName = document.getElementById('modalName');
+      const modalEmail = document.getElementById('modalEmail');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      document.querySelectorAll('.open-waitlist-modal').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openModal();
+        });
+      });
+
+      function openModal() {
+        const scrollY = window.scrollY;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        window.scrollTo(0, scrollY);
+        modalName.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          modalForm.reset();
+          modalForm.style.display = 'flex';
+          modalSuccess.classList.remove('show');
+          clearErrors();
+        }, 300);
+      }
+
+      function clearErrors() {
+        modalName.classList.remove('error');
+        modalEmail.classList.remove('error');
+        nameError.classList.remove('show');
+        emailError.classList.remove('show');
+      }
+
+      function validateEmail(email) {
+        return emailRegex.test(email);
+      }
+
+      modalClose.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+      modalForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        clearErrors();
+
+        let isValid = true;
+        const name = modalName.value.trim();
+        const email = modalEmail.value.trim();
+
+        if (!name) {
+          modalName.classList.add('error');
+          nameError.classList.add('show');
+          isValid = false;
+        }
+
+        if (!email) {
+          modalEmail.classList.add('error');
+          emailError.textContent = 'Please enter your email address';
+          emailError.classList.add('show');
+          isValid = false;
+        } else if (!validateEmail(email)) {
+          modalEmail.classList.add('error');
+          emailError.textContent = 'Please enter a valid email address';
+          emailError.classList.add('show');
+          isValid = false;
+        }
+
+        if (isValid) {
+          const submitBtn = modalForm.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = 'Submitting...';
+          submitBtn.disabled = true;
+
+          submitToAirtable(name, email)
+            .then(result => {
+              const waitlist = JSON.parse(localStorage.getItem('o3_waitlist') || '[]');
+              waitlist.push({ name, email, timestamp: new Date().toISOString() });
+              localStorage.setItem('o3_waitlist', JSON.stringify(waitlist));
+
+              modalForm.style.display = 'none';
+              modalSuccess.classList.add('show');
+              submitBtn.textContent = originalText;
+              submitBtn.disabled = false;
+              setTimeout(closeModal, 3000);
+            })
+            .catch(error => {
+              console.error('Submission error:', error);
+              alert('Sorry, there was an error submitting. Please try again.');
+              submitBtn.textContent = originalText;
+              submitBtn.disabled = false;
+            });
+        }
+      });
+
+      modalEmail.addEventListener('blur', function() {
+        const email = this.value.trim();
+        if (email && !validateEmail(email)) {
+          this.classList.add('error');
+          emailError.textContent = 'Please enter a valid email address';
+          emailError.classList.add('show');
+        } else {
+          this.classList.remove('error');
+          emailError.classList.remove('show');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
